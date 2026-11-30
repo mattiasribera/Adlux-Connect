@@ -1,75 +1,114 @@
-# Juancito: asistente RAG con IA local
+# feedback-rag-engine
 
-Chatbot que responde preguntas de pacientes sobre un hospital usando **RAG** (recuperación + generación) con un modelo que corre **en tu propia máquina**: Llama 3.2 vía Ollama, sin enviar datos a servicios externos.
+Motor para crear **asistentes de preguntas y respuestas con RAG** (recuperación + generación) que **aprenden de las respuestas mejor calificadas**. El motor no sabe nada del dominio: cada asistente es una carpeta con su identidad, su base de conocimiento y su set de evaluación. Cambiar de hospital a tienda o a biblioteca es cambiar una variable.
 
-**Stack:** Python · Django · ChromaDB · Ollama (Llama 3.2) · sentence-transformers · Bootstrap 5
+**Stack:** Python · Django · ChromaDB · sentence-transformers · Ollama o cualquier API compatible con OpenAI · Bootstrap 5
 
-> Fork de [augustine-aj/Adlux-Connect](https://github.com/augustine-aj/Adlux-Connect), trabajado para la materia Programación IV.
-> El original no instalaba y el RAG no devolvía contexto; este fork lo deja funcionando de punta a punta y le suma lo que se describe abajo (34 commits propios).
-> Proyecto académico: no es un servicio oficial del Hospital San Juan de Dios. Los datos son información pública curada a mano.
+> Nació como fork de [augustine-aj/Adlux-Connect](https://github.com/augustine-aj/Adlux-Connect) para la materia Programación IV. El original no instalaba y su RAG no devolvía contexto; este fork lo hace funcionar y lo convierte en un motor genérico.
 
 ## Cómo funciona
 
 ```
-pregunta ──► embeddings (all-mpnet-base-v2, CPU) ──► ChromaDB: par pregunta/respuesta más cercano
-                                                         │
-respuesta + fuente citada ◄── Llama 3.2 (Ollama, GPU) ◄──┘  prompt Context / Question / Answer
+pregunta ──► embedding multilingüe ──► ChromaDB: las 3 entradas más parecidas
+                                              │
+respuesta + fuente ◄── LLM (Ollama local u API compatible con OpenAI) ◄── prompt con Context / Question
+        │
+        └── el usuario califica 1–4 ──► promover_faq: las respuestas con 3 o más entran a la base
 ```
 
-- La inferencia puede correr en otra máquina con GPU: la app solo necesita `OLLAMA_BASE_URL`.
-- Cada respuesta muestra la **fuente** que la respalda y el **tiempo de respuesta**.
-- El prompt le indica responder solo con el contexto recuperado y decir que no tiene la información cuando no está; el set de evaluación incluye preguntas fuera de alcance para comprobarlo.
+1. **Recuperación semántica:** la pregunta se convierte en vector (`paraphrase-multilingual-mpnet-base-v2`) y se buscan las 3 entradas más cercanas en ChromaDB.
+2. **Generación con contexto:** el LLM responde solo con esas entradas; si la información no está, lo dice. La entrada más cercana se muestra como fuente.
+3. **Ciclo de feedback:** cada respuesta se califica del 1 al 4 y el admin las filtra por calificación. `manage.py promover_faq` suma las bien calificadas a la base, así el asistente cubre más preguntas con el uso.
+4. **Evaluación:** cada asistente trae preguntas con la respuesta esperada (y algunas fuera de tema) para medir la búsqueda y el chat completo.
 
-## Lo que aporté en este fork
+## Asistentes incluidos
 
-**Hacerlo funcionar**
-- Arreglé el RAG, que estaba "mudo": el embedding no se convertía a lista y Chroma nunca devolvía contexto.
-- Unifiqué la recuperación en una sola colección (top-1) y un prompt canónico.
-- `requirements.txt` mínimo e instalable (faltaban `chromadb`, `djangorestframework`, `corsheaders`).
-- Migraciones rotas consolidadas en una `0001` por app.
-- Quité del repo la base SQLite, binarios de Chroma, bytecode y templates sin uso.
+| Asistente | Organización | Entradas | Preguntas de evaluación |
+|---|---|---|---|
+| `hsjd` · Juancito | Hospital San Juan de Dios (datos públicos curados a mano; no oficial) | 26 | 14 |
+| `nexview` · Nexi | NexView Tecnología, tienda online (ficticia) | 20 | 10 |
+| `biblioteca` · Lía | Biblioteca Municipal Los Álamos (ficticia) | 20 | 10 |
 
-**Seguridad**
-- `SECRET_KEY`, `DEBUG` y `ALLOWED_HOSTS` por variables de entorno.
-- El login y el registro ya no escriben credenciales en el log.
+### Crear tu propio asistente
 
-**Calidad de respuestas**
-- Calificación de cada respuesta del 1 al 4, guardada para auditarla.
-- Filtros por calificación en el admin.
-- `promover_faq`: las respuestas bien evaluadas pasan a la base de conocimiento.
-- `evaluar`: corre un set fijo de preguntas, incluidas dos fuera de alcance, y muestra latencia y fuente.
-- Dataset propio: 26 pares pregunta/respuesta en español sobre el hospital.
+```
+chatbot/assistants/mi-asistente/
+├── assistant.json   {"name": "...", "organization": "...", "description": "...", "collection": "mi-asistente", "instructions": "..."}
+├── faq.json         [{"id": "...", "question": "...", "answer": "..."}, ...]
+└── eval.json        [{"question": "...", "expected": ["id de faq.json"]}, ...]   (expected vacío = fuera de tema)
+```
 
-**Interfaz**
-- Bootstrap 5.3 servido localmente, chat responsive y modo claro/oscuro persistente.
-- Español por defecto, con selector ES/EN (gettext en vistas, admin y comandos).
+Después: `ASSISTANT=mi-asistente manage.py indexar_faq` y arrancar el servidor con `ASSISTANT=mi-asistente`.
+
+## Resultados medidos
+
+`manage.py evaluar --recuperacion` sobre las 28 preguntas con respuesta conocida de los tres asistentes (en español, varias reformuladas a propósito):
+
+| Modelo de embeddings | Correcta en 1er lugar | Correcta entre las 3 primeras |
+|---|---|---|
+| `all-mpnet-base-v2` (el del proyecto original, entrenado en inglés) | 21/28 (75 %) | 23/28 (82 %) |
+| `paraphrase-multilingual-mpnet-base-v2` (actual) | **24/28 (86 %)** | **25/28 (89 %)** |
+
+Por eso el LLM recibe las 3 primeras y no solo la mejor.
+
+## Configuración
+
+| Variable | Para qué | Por defecto |
+|---|---|---|
+| `ASSISTANT` | Asistente activo (carpeta en `chatbot/assistants/`) | `hsjd` |
+| `LLM_PROVIDER` | `ollama` (local) u `openai` (cualquier API compatible: OpenRouter, Groq, LM Studio, un proxy propio…) | `ollama` |
+| `LLM_MODEL` | Modelo a usar | `llama3.2` con Ollama; obligatorio con `openai` |
+| `OLLAMA_BASE_URL` | Servidor de Ollama (puede ser otra máquina con GPU) | `http://localhost:11434` |
+| `LLM_BASE_URL` | URL base de la API compatible con OpenAI, p. ej. `http://localhost:8082/v1` | — |
+| `LLM_API_KEY` | Clave de esa API, si la pide | — |
+| `EMBEDDING_MODEL` | Modelo de embeddings (si lo cambiás, volvé a indexar) | `paraphrase-multilingual-mpnet-base-v2` |
+| `RAG_TOP_K` | Entradas que recibe el LLM como contexto | `3` |
 
 ## Instalación y ejecución
 
 ### Requisitos
 
 - Python 3.11 con `venv`
-- Ollama con el modelo `llama3.2` (recomendado: en una máquina con GPU NVIDIA)
-- ~2 GB libres para el venv; el modelo de embeddings (~420 MB) se descarga solo la primera vez
+- Un LLM: Ollama con `llama3.2` (ideal con GPU NVIDIA) o una API compatible con OpenAI
+- ~2 GB libres para el venv; el modelo de embeddings (~1 GB) se descarga solo la primera vez
 
 ### Puesta en marcha
 
 ```bash
-git clone https://github.com/mattiasribera/adlux-connect.git
-cd adlux-connect
-python3 -m venv venv
+git clone https://github.com/mattiasribera/feedback-rag-engine.git
+cd feedback-rag-engine
+python3.11 -m venv venv
 ./venv/bin/pip install -r requirements.txt
 cd chatbot
 ../venv/bin/python manage.py migrate
-../venv/bin/python manage.py compilemessages   # compila traducciones (.mo, no se versiona)
+../venv/bin/python manage.py compilemessages   # traducciones ES/EN
 ../venv/bin/python manage.py createsuperuser
-../venv/bin/python manage.py indexar_faq       # carga el dataset en Chroma, idempotente
-OLLAMA_BASE_URL=http://TU_HOST_OLLAMA:11434 ../venv/bin/python manage.py runserver
+ASSISTANT=nexview ../venv/bin/python manage.py indexar_faq
+
+# con Ollama local
+ASSISTANT=nexview ../venv/bin/python manage.py runserver
+# o con una API compatible con OpenAI
+ASSISTANT=nexview LLM_PROVIDER=openai LLM_BASE_URL=http://localhost:8082/v1 LLM_MODEL=<modelo> \
+  ../venv/bin/python manage.py runserver
 ```
 
 - App: http://localhost:8000/ (login) → `/chat/` → `/admin/`
-- Sin `OLLAMA_BASE_URL`, el chat busca Ollama en `localhost:11434`.
-- Para medir el pipeline: `../venv/bin/python manage.py evaluar`.
+- Medir la búsqueda: `ASSISTANT=nexview ../venv/bin/python manage.py evaluar --recuperacion`
+- Medir el chat completo (latencia, fuente, respuesta): `ASSISTANT=nexview ../venv/bin/python manage.py evaluar`
+- Sumar respuestas bien calificadas a la base: `../venv/bin/python manage.py promover_faq`
+- Tests: `../venv/bin/python manage.py test chat`
+
+## Lo que se hizo sobre el proyecto original
+
+**Hacerlo funcionar:** RAG reparado (el embedding no se convertía a lista y Chroma nunca devolvía contexto), `requirements.txt` instalable, migraciones rotas consolidadas, sin bases ni binarios versionados.
+
+**Motor genérico:** asistentes como carpetas de configuración, proveedor de LLM intercambiable, embeddings multilingües con top-3 de contexto y error claro (503) cuando el LLM no responde.
+
+**Seguridad:** `SECRET_KEY`, `DEBUG` y `ALLOWED_HOSTS` por entorno; el login ya no escribe credenciales en el log.
+
+**Calidad:** calificación 1–4, filtros en el admin, promoción a la base, evaluación de búsqueda y de chat, tests automatizados.
+
+**Interfaz:** Bootstrap 5.3 local, chat responsive, modo claro/oscuro, español por defecto con selector ES/EN.
 
 ## Créditos y licencia
 
