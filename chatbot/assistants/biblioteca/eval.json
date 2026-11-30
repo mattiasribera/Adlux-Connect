@@ -1,0 +1,58 @@
+[
+  {
+    "question": "¿Qué necesito para sacar el carnet?",
+    "expected": [
+      "biblioteca_2"
+    ]
+  },
+  {
+    "question": "¿Cuántos libros me puedo llevar y por cuánto tiempo?",
+    "expected": [
+      "biblioteca_4"
+    ]
+  },
+  {
+    "question": "Devolví un libro tarde, ¿tengo que pagar?",
+    "expected": [
+      "biblioteca_6"
+    ]
+  },
+  {
+    "question": "¿Abren los domingos?",
+    "expected": [
+      "biblioteca_0"
+    ]
+  },
+  {
+    "question": "¿Puedo renovar un libro por internet?",
+    "expected": [
+      "biblioteca_5"
+    ]
+  },
+  {
+    "question": "¿Cuánto cuesta imprimir a color?",
+    "expected": [
+      "biblioteca_11"
+    ]
+  },
+  {
+    "question": "¿Hay algo para niños los sábados?",
+    "expected": [
+      "biblioteca_14"
+    ]
+  },
+  {
+    "question": "¿Puedo llevarme una enciclopedia a casa?",
+    "expected": [
+      "biblioteca_17"
+    ]
+  },
+  {
+    "question": "¿Quién ganó el mundial de 2026?",
+    "expected": []
+  },
+  {
+    "question": "¿Cómo se declara un vector en C#?",
+    "expected": []
+  }
+]

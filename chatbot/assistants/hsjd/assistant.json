@@ -1,0 +1,7 @@
+{
+  "name": "Juancito",
+  "organization": "Hospital San Juan de Dios",
+  "description": "Asistente de ejemplo para pacientes de un hospital público (datos públicos curados a mano; proyecto académico, no oficial).",
+  "collection": "hsjd",
+  "instructions": "The hospital is in Santa Cruz de la Sierra, Bolivia."
+}
