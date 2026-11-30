@@ -1,6 +1,48 @@
-> **Nota del fork (Programación IV):** fork de trabajo sobre el proyecto original.
-> Aporte propio: traducción, guía de instalación reproducible, comando de indexado,
-> modo claro/oscuro, Bootstrap, i18n ES/EN y ciclo feedback→FAQ. El README original sigue debajo.
+# Juancito: asistente RAG con IA local
+
+Chatbot que responde preguntas de pacientes sobre un hospital usando **RAG** (recuperación + generación) con un modelo que corre **en tu propia máquina**: Llama 3.2 vía Ollama, sin enviar datos a servicios externos.
+
+**Stack:** Python · Django · ChromaDB · Ollama (Llama 3.2) · sentence-transformers · Bootstrap 5
+
+> Fork de [augustine-aj/Adlux-Connect](https://github.com/augustine-aj/Adlux-Connect), trabajado para la materia Programación IV.
+> El original no instalaba y el RAG no devolvía contexto; este fork lo deja funcionando de punta a punta y le suma lo que se describe abajo (34 commits propios).
+> Proyecto académico: no es un servicio oficial del Hospital San Juan de Dios. Los datos son información pública curada a mano.
+
+## Cómo funciona
+
+```
+pregunta ──► embeddings (all-mpnet-base-v2, CPU) ──► ChromaDB: par pregunta/respuesta más cercano
+                                                         │
+respuesta + fuente citada ◄── Llama 3.2 (Ollama, GPU) ◄──┘  prompt Context / Question / Answer
+```
+
+- La inferencia puede correr en otra máquina con GPU: la app solo necesita `OLLAMA_BASE_URL`.
+- Cada respuesta muestra la **fuente** que la respalda y el **tiempo de respuesta**.
+- El prompt le indica responder solo con el contexto recuperado y decir que no tiene la información cuando no está; el set de evaluación incluye preguntas fuera de alcance para comprobarlo.
+
+## Lo que aporté en este fork
+
+**Hacerlo funcionar**
+- Arreglé el RAG, que estaba "mudo": el embedding no se convertía a lista y Chroma nunca devolvía contexto.
+- Unifiqué la recuperación en una sola colección (top-1) y un prompt canónico.
+- `requirements.txt` mínimo e instalable (faltaban `chromadb`, `djangorestframework`, `corsheaders`).
+- Migraciones rotas consolidadas en una `0001` por app.
+- Quité del repo la base SQLite, binarios de Chroma, bytecode y templates sin uso.
+
+**Seguridad**
+- `SECRET_KEY`, `DEBUG` y `ALLOWED_HOSTS` por variables de entorno.
+- El login y el registro ya no escriben credenciales en el log.
+
+**Calidad de respuestas**
+- Calificación de cada respuesta del 1 al 4, guardada para auditarla.
+- Filtros por calificación en el admin.
+- `promover_faq`: las respuestas bien evaluadas pasan a la base de conocimiento.
+- `evaluar`: corre un set fijo de preguntas, incluidas dos fuera de alcance, y muestra latencia y fuente.
+- Dataset propio: 26 pares pregunta/respuesta en español sobre el hospital.
+
+**Interfaz**
+- Bootstrap 5.3 servido localmente, chat responsive y modo claro/oscuro persistente.
+- Español por defecto, con selector ES/EN (gettext en vistas, admin y comandos).
 
 ## Instalación y ejecución
 
@@ -13,29 +55,29 @@
 ### Puesta en marcha
 
 ```bash
-git clone https://github.com/Mattiasr6/Adlux-Connect.git
-cd Adlux-Connect
+git clone https://github.com/mattiasribera/adlux-connect.git
+cd adlux-connect
 python3 -m venv venv
 ./venv/bin/pip install -r requirements.txt
 cd chatbot
 ../venv/bin/python manage.py migrate
 ../venv/bin/python manage.py compilemessages   # compila traducciones (.mo, no se versiona)
 ../venv/bin/python manage.py createsuperuser
-../venv/bin/python manage.py indexar_faq   # semilla FAQ, idempotente
+../venv/bin/python manage.py indexar_faq       # carga el dataset en Chroma, idempotente
 OLLAMA_BASE_URL=http://TU_HOST_OLLAMA:11434 ../venv/bin/python manage.py runserver
 ```
 
 - App: http://localhost:8000/ (login) → `/chat/` → `/admin/`
-- Sin `OLLAMA_BASE_URL`, el chat busca Ollama en `localhost:11434`
-- Usuario dev de ejemplo: `admin` / `admin123` (cambiar con `manage.py changepassword admin`)
+- Sin `OLLAMA_BASE_URL`, el chat busca Ollama en `localhost:11434`.
+- Para medir el pipeline: `../venv/bin/python manage.py evaluar`.
 
-### Arquitectura
+## Créditos y licencia
 
-- Django + ChromaDB + embeddings (`all-mpnet-base-v2`, CPU) en esta máquina
-- Inferencia LLM en el host con GPU, vía API HTTP de Ollama (`OLLAMA_BASE_URL`)
-- `Interaction.feedback` (1–4) persiste la calificación de cada respuesta para mejora continua
+Proyecto original de [augustine-aj](https://github.com/augustine-aj/Adlux-Connect), bajo licencia MIT; este fork mantiene la misma [licencia](LICENSE).
 
----
+<details>
+<summary>README original (en inglés)</summary>
+
 # Adlux-Connect
 
 ## Work in Progress
@@ -100,3 +142,4 @@ This chatbot aims to assist patients by providing real-time responses related to
 ### Frontend
 - **HTML, CSS** (Optionally using Django templates for customization)
 
+</details>
