@@ -1,0 +1,102 @@
+[
+  {
+    "id": "biblioteca_0",
+    "question": "¿Cuál es el horario de la biblioteca?",
+    "answer": "Atendemos de lunes a viernes de 8:00 a 20:00 y los sábados de 9:00 a 14:00. Los domingos y feriados está cerrada."
+  },
+  {
+    "id": "biblioteca_1",
+    "question": "¿Dónde queda la biblioteca?",
+    "answer": "Estamos en la Avenida Central 450, frente a la plaza principal, en el primer y segundo piso de la Casa de la Cultura."
+  },
+  {
+    "id": "biblioteca_2",
+    "question": "¿Cómo saco el carnet de lector?",
+    "answer": "Trae tu carnet de identidad y una factura de luz o agua con tu dirección. El carnet es gratuito y se entrega en el momento en el mostrador de la planta baja."
+  },
+  {
+    "id": "biblioteca_3",
+    "question": "¿Los menores de edad pueden tener carnet?",
+    "answer": "Sí. Los menores de 18 años necesitan que su padre, madre o tutor venga con ellos y firme la solicitud."
+  },
+  {
+    "id": "biblioteca_4",
+    "question": "¿Cuántos libros puedo llevar prestados?",
+    "answer": "Puedes llevar hasta 3 libros a la vez por 14 días."
+  },
+  {
+    "id": "biblioteca_5",
+    "question": "¿Puedo renovar un préstamo?",
+    "answer": "Sí, puedes renovar cada libro dos veces por 14 días más, en el mostrador, por teléfono o desde el catálogo en línea, siempre que nadie lo haya reservado."
+  },
+  {
+    "id": "biblioteca_6",
+    "question": "¿Qué pasa si devuelvo un libro tarde?",
+    "answer": "Por cada día de retraso se suspende el préstamo un día por libro. No cobramos multas en dinero."
+  },
+  {
+    "id": "biblioteca_7",
+    "question": "¿Qué pasa si pierdo o daño un libro?",
+    "answer": "Debes reponerlo con un ejemplar igual o, si no se consigue, con otro de valor similar que elija la biblioteca."
+  },
+  {
+    "id": "biblioteca_8",
+    "question": "¿Puedo reservar un libro que está prestado?",
+    "answer": "Sí. Resérvalo en el catálogo en línea o en el mostrador. Te avisamos por correo cuando vuelva y lo guardamos 3 días."
+  },
+  {
+    "id": "biblioteca_9",
+    "question": "¿Tienen catálogo en línea?",
+    "answer": "Sí, en el catálogo en línea puedes buscar por título, autor o tema, ver si un libro está disponible, reservarlo y renovar tus préstamos."
+  },
+  {
+    "id": "biblioteca_10",
+    "question": "¿Hay internet y computadoras?",
+    "answer": "Sí. Hay wifi gratis en todo el edificio y 12 computadoras de uso público por turnos de una hora."
+  },
+  {
+    "id": "biblioteca_11",
+    "question": "¿Puedo imprimir o escanear?",
+    "answer": "Sí. La impresión en blanco y negro cuesta Bs 0,50 por página y a color Bs 2. Escanear es gratis si traes tu memoria USB o lo envías a tu correo."
+  },
+  {
+    "id": "biblioteca_12",
+    "question": "¿Tienen salas de estudio?",
+    "answer": "Hay una sala de lectura silenciosa y 4 salas de estudio grupal para 2 a 6 personas, que se reservan por 2 horas en el mostrador."
+  },
+  {
+    "id": "biblioteca_13",
+    "question": "¿Tienen libros para niños?",
+    "answer": "Sí. En la planta baja está la sala infantil, con cuentos, libros ilustrados y juegos didácticos para niños de 0 a 12 años."
+  },
+  {
+    "id": "biblioteca_14",
+    "question": "¿Hay actividades para niños?",
+    "answer": "Los sábados a las 10:00 hay hora del cuento para niños de 4 a 8 años. Es gratis y no necesita inscripción."
+  },
+  {
+    "id": "biblioteca_15",
+    "question": "¿Organizan talleres o clubes de lectura?",
+    "answer": "Sí. Hay un club de lectura para adultos el primer miércoles de cada mes a las 18:30 y talleres de escritura y de computación básica. La agenda se publica cada mes en la entrada y en las redes."
+  },
+  {
+    "id": "biblioteca_16",
+    "question": "¿Puedo donar libros?",
+    "answer": "Sí, recibimos libros en buen estado. Tráelos al mostrador; los que no sumamos a la colección se regalan en la feria de intercambio."
+  },
+  {
+    "id": "biblioteca_17",
+    "question": "¿Puedo llevar a casa diarios o revistas?",
+    "answer": "No. Los diarios, revistas y libros de referencia, como enciclopedias y diccionarios, se consultan solo en sala."
+  },
+  {
+    "id": "biblioteca_18",
+    "question": "¿Se puede comer en la biblioteca?",
+    "answer": "Solo se permite agua en botella cerrada en las salas. Para comer está la cafetería de la planta baja."
+  },
+  {
+    "id": "biblioteca_19",
+    "question": "¿Tienen libros digitales?",
+    "answer": "Sí. Con tu carnet de lector puedes entrar a la biblioteca digital y pedir prestados libros electrónicos y audiolibros por 14 días."
+  }
+]

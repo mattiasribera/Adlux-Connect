@@ -1,0 +1,82 @@
+[
+  {
+    "question": "¿Dónde queda el hospital?",
+    "expected": [
+      "scz_1"
+    ]
+  },
+  {
+    "question": "¿Cómo saco una ficha digital?",
+    "expected": [
+      "scz_9"
+    ]
+  },
+  {
+    "question": "¿Qué es la hoja de referencia?",
+    "expected": [
+      "scz_12"
+    ]
+  },
+  {
+    "question": "¿Cuántas especialidades tienen?",
+    "expected": [
+      "scz_8"
+    ]
+  },
+  {
+    "question": "¿Atienden niños o pediatría?",
+    "expected": [
+      "scz_23"
+    ]
+  },
+  {
+    "question": "¿Atienden con el SUS?",
+    "expected": [
+      "scz_24"
+    ]
+  },
+  {
+    "question": "¿Cuáles son los horarios de visita para internados?",
+    "expected": [
+      "scz_25"
+    ]
+  },
+  {
+    "question": "¿Cuál es el teléfono del hospital?",
+    "expected": [
+      "scz_2"
+    ]
+  },
+  {
+    "question": "No llegué a mi cita, ¿qué hago?",
+    "expected": [
+      "scz_22"
+    ]
+  },
+  {
+    "question": "¿A qué hora atiende consulta externa?",
+    "expected": [
+      "scz_5"
+    ]
+  },
+  {
+    "question": "¿Puedo ir sin que me deriven de otro centro?",
+    "expected": [
+      "scz_14"
+    ]
+  },
+  {
+    "question": "¿Hacen análisis de sangre o rayos X?",
+    "expected": [
+      "scz_19"
+    ]
+  },
+  {
+    "question": "Who won the 2026 world cup?",
+    "expected": []
+  },
+  {
+    "question": "conoces los vectores bidimensionales en c#?",
+    "expected": []
+  }
+]

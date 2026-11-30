@@ -1,0 +1,7 @@
+{
+  "name": "Nexi",
+  "organization": "NexView Tecnología",
+  "description": "Asistente de ventas y posventa de una tienda online de tecnología (empresa ficticia, datos inventados para la demo).",
+  "collection": "nexview",
+  "instructions": "Prices are in bolivianos (Bs)."
+}

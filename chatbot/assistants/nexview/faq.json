@@ -1,0 +1,102 @@
+[
+  {
+    "id": "nexview_0",
+    "question": "¿Qué venden en NexView?",
+    "answer": "Vendemos laptops, PCs de escritorio, monitores, periféricos (teclados, mouse, audífonos), componentes como memorias RAM, SSD y tarjetas gráficas, y accesorios para celulares."
+  },
+  {
+    "id": "nexview_1",
+    "question": "¿Hacen envíos a todo el país?",
+    "answer": "Sí. Enviamos a las nueve capitales de departamento por courier. En la ciudad el envío llega en 24 horas y al interior en 2 a 4 días hábiles."
+  },
+  {
+    "id": "nexview_2",
+    "question": "¿Cuánto cuesta el envío?",
+    "answer": "El envío en la ciudad cuesta Bs 20 y al interior Bs 45. Las compras mayores a Bs 1500 tienen envío gratis a todo el país."
+  },
+  {
+    "id": "nexview_3",
+    "question": "¿Qué formas de pago aceptan?",
+    "answer": "Aceptamos pago con QR, transferencia bancaria, tarjeta de débito o crédito y efectivo contra entrega solo en la ciudad."
+  },
+  {
+    "id": "nexview_4",
+    "question": "¿Puedo pagar en cuotas?",
+    "answer": "Sí, con tarjeta de crédito de bancos asociados puedes pagar en 3, 6 o 12 cuotas. Hasta 6 cuotas no tienen interés."
+  },
+  {
+    "id": "nexview_5",
+    "question": "¿Cuánto dura la garantía?",
+    "answer": "Los equipos nuevos tienen 12 meses de garantía de fábrica. Los periféricos y accesorios tienen 6 meses. La garantía no cubre golpes, humedad ni daños eléctricos."
+  },
+  {
+    "id": "nexview_6",
+    "question": "¿Cómo hago válida la garantía?",
+    "answer": "Escribe a soporte con tu número de pedido y una descripción del problema. Te damos un número de caso y llevas o envías el equipo con su factura. El diagnóstico tarda hasta 5 días hábiles."
+  },
+  {
+    "id": "nexview_7",
+    "question": "¿Puedo devolver un producto?",
+    "answer": "Tienes 7 días desde la entrega para devolver un producto sin uso, en su caja original y con todos sus accesorios. Te devolvemos el dinero o te damos crédito en la tienda."
+  },
+  {
+    "id": "nexview_8",
+    "question": "¿Qué pasa si el producto llega dañado?",
+    "answer": "Avísanos dentro de las 48 horas con fotos del paquete y del producto. Lo cambiamos sin costo y nosotros pagamos el envío de vuelta."
+  },
+  {
+    "id": "nexview_9",
+    "question": "¿Cómo sigo mi pedido?",
+    "answer": "Al confirmar tu compra recibes un correo con el número de seguimiento. También puedes verlo en Mi cuenta > Pedidos."
+  },
+  {
+    "id": "nexview_10",
+    "question": "¿Puedo retirar mi compra en tienda?",
+    "answer": "Sí. Elige Retiro en tienda al pagar. Tu pedido está listo en unas 3 horas y te esperamos hasta 10 días."
+  },
+  {
+    "id": "nexview_11",
+    "question": "¿Cuál es el horario de atención?",
+    "answer": "La tienda física y el chat de soporte atienden de lunes a viernes de 9:00 a 19:00 y los sábados de 9:00 a 13:00."
+  },
+  {
+    "id": "nexview_12",
+    "question": "¿Arman PCs a pedido?",
+    "answer": "Sí. Armamos PCs a medida para oficina, diseño o gaming. Nos dices tu presupuesto y uso, te enviamos una cotización y el armado tarda de 2 a 3 días hábiles, con 12 meses de garantía."
+  },
+  {
+    "id": "nexview_13",
+    "question": "¿Qué laptop me recomiendan para estudiar?",
+    "answer": "Para estudiar y ofimática recomendamos una laptop con procesador Ryzen 5 o Core i5, 16 GB de RAM y SSD de 512 GB. Desde Bs 4800 aproximadamente."
+  },
+  {
+    "id": "nexview_14",
+    "question": "¿Qué laptop me recomiendan para programar o diseñar?",
+    "answer": "Para programación, diseño o edición de video recomendamos Ryzen 7 o Core i7, 16 a 32 GB de RAM, SSD de 1 TB y, para diseño 3D o video, tarjeta gráfica dedicada."
+  },
+  {
+    "id": "nexview_15",
+    "question": "¿Emiten factura?",
+    "answer": "Sí, todas las compras se entregan con factura. Indica tu NIT o carnet al pagar."
+  },
+  {
+    "id": "nexview_16",
+    "question": "¿Tienen servicio técnico?",
+    "answer": "Sí. Hacemos mantenimiento, limpieza, cambio de pasta térmica, instalación de sistema operativo y ampliación de RAM o SSD, aunque el equipo no se haya comprado en NexView."
+  },
+  {
+    "id": "nexview_17",
+    "question": "¿Puedo cambiar mi pedido después de pagar?",
+    "answer": "Puedes cambiar productos o dirección mientras el pedido no haya sido despachado. Escríbenos a soporte con tu número de pedido."
+  },
+  {
+    "id": "nexview_18",
+    "question": "¿Hacen descuentos por compras al por mayor?",
+    "answer": "Sí, para empresas e instituciones que compran 5 o más equipos iguales. Pide una cotización a ventas corporativas."
+  },
+  {
+    "id": "nexview_19",
+    "question": "¿Los productos son originales?",
+    "answer": "Sí, todos los productos son nuevos y originales, comprados a distribuidores autorizados de cada marca."
+  }
+]

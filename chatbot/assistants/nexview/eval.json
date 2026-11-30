@@ -1,0 +1,59 @@
+[
+  {
+    "question": "¿Hacen envíos al interior y cuánto cuesta?",
+    "expected": [
+      "nexview_1",
+      "nexview_2"
+    ]
+  },
+  {
+    "question": "¿Puedo pagar en cuotas sin interés?",
+    "expected": [
+      "nexview_4"
+    ]
+  },
+  {
+    "question": "¿Cuánto dura la garantía de una laptop?",
+    "expected": [
+      "nexview_5"
+    ]
+  },
+  {
+    "question": "Me llegó el monitor roto, ¿qué hago?",
+    "expected": [
+      "nexview_8"
+    ]
+  },
+  {
+    "question": "¿Qué laptop me conviene para programar?",
+    "expected": [
+      "nexview_14"
+    ]
+  },
+  {
+    "question": "¿Hasta cuándo puedo devolver un producto?",
+    "expected": [
+      "nexview_7"
+    ]
+  },
+  {
+    "question": "¿Atienden los domingos?",
+    "expected": [
+      "nexview_11"
+    ]
+  },
+  {
+    "question": "¿Me arman una PC gamer?",
+    "expected": [
+      "nexview_12"
+    ]
+  },
+  {
+    "question": "¿Cuál es la capital de Francia?",
+    "expected": []
+  },
+  {
+    "question": "Escríbeme un poema sobre el mar",
+    "expected": []
+  }
+]

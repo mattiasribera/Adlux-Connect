@@ -5,14 +5,12 @@ from django.utils.timezone import now
 from django.utils.translation import gettext as _
 
 from .models import ChatSession, Interaction
-from .ollama_testing import initialise_model, generate_response
-from .chroma_query_handler import retrieve_documents, setup_chroma_client
+from .llm import LLMError, generate_response
+from .chroma_query_handler import retrieve_documents
 
 import json
 
 # Initialize the model and Chroma client
-initialise_model()
-setup_chroma_client()
 
 def check_active_session(request):
     active = ChatSession.objects.filter(user=request.user, is_active=True).first()
@@ -99,6 +97,9 @@ def chatbot(request):
 
         except IndexError:
             return JsonResponse({'response': _("I couldn't find any relevant documents.")})
+        except LLMError as error:
+            print(f'LLM error: {error}')
+            return JsonResponse({'response': _('The AI model is not available right now. Please try again later.')}, status=503)
 
     # For GET requests, start a new chat session if none exists
     if not ChatSession.objects.filter(user=request.user, is_active=True).exists():

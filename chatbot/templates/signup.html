@@ -6,8 +6,8 @@
   <div class="col-md-5">
     <div class="card shadow">
       <div class="card-body">
-        <h1 class="card-title h4">Hospital San Juan de Dios</h1>
-        <p class="text-muted">Asistente Juancito · {% trans "Signup Form" %}</p>
+        <h1 class="card-title h4">{{ assistant.organization }}</h1>
+        <p class="text-muted">{{ assistant.name }} · {% trans "Signup Form" %}</p>
         {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
         <form method="post">
           {% csrf_token %}

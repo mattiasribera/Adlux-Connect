@@ -9,14 +9,13 @@ django-cors-headers==4.3.1
 # Configuración por entorno (se usa en settings.py y ya venía instalado)
 python-dotenv==1.2.3
 
-# Cliente del LLM: Ollama corre en el host (100.78.144.4, RTX 2060).
-# La VM solo es cliente HTTP, no necesita GPU ni modelos locales.
+# LLM provider "ollama" (default). The "openai" provider (any OpenAI-compatible API) uses only
+# the standard library.
 langchain-core==0.2.41
 langchain-ollama==0.1.3
 
-# RAG: embeddings locales (CPU) + base vectorial persistente.
-# Torch solo-CPU: la VM no tiene GPU; la variante +cpu pesa ~200 MB
-# en vez de ~2.5 GB del paquete con CUDA.
+# RAG: local embeddings (CPU) + persistent vector store.
+# CPU-only torch: the +cpu build weighs ~200 MB instead of ~2.5 GB with CUDA.
 sentence-transformers==3.1.1
 torch==2.4.1+cpu
 chromadb==0.5.5
