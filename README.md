@@ -2,7 +2,7 @@
 
 Motor para crear **asistentes de preguntas y respuestas con RAG** (recuperación + generación) que **aprenden de las respuestas mejor calificadas**. El motor no sabe nada del dominio: cada asistente es una carpeta con su identidad, su base de conocimiento y su set de evaluación. Cambiar de hospital a tienda o a biblioteca es cambiar una variable.
 
-**Stack:** Python · Django · ChromaDB · sentence-transformers · Ollama o cualquier API compatible con OpenAI · Bootstrap 5
+**Stack:** Python · Django · ChromaDB · sentence-transformers · Ollama, APIs compatibles con OpenAI o con Anthropic · Bootstrap 5
 
 > Nació como fork de [augustine-aj/Adlux-Connect](https://github.com/augustine-aj/Adlux-Connect) para la materia Programación IV. El original no instalaba y su RAG no devolvía contexto; este fork lo hace funcionar y lo convierte en un motor genérico.
 
@@ -11,7 +11,7 @@ Motor para crear **asistentes de preguntas y respuestas con RAG** (recuperación
 ```
 pregunta ──► embedding multilingüe ──► ChromaDB: las 3 entradas más parecidas
                                               │
-respuesta + fuente ◄── LLM (Ollama local u API compatible con OpenAI) ◄── prompt con Context / Question
+respuesta + fuente ◄── LLM (Ollama local o una API remota) ◄── prompt con Context / Question
         │
         └── el usuario califica 1–4 ──► promover_faq: las respuestas con 3 o más entran a la base
 ```
@@ -51,15 +51,17 @@ Después: `ASSISTANT=mi-asistente manage.py indexar_faq` y arrancar el servidor 
 
 Por eso el LLM recibe las 3 primeras y no solo la mejor.
 
+Chat completo (`manage.py evaluar`) con `nexview` y `gpt-oss-120b`: las 8 preguntas del dominio quedan respondidas con la información correcta, salvo una donde la búsqueda no encontró la entrada y el asistente respondió que no tenía esa información en lugar de inventar; las 2 fuera de tema se rechazan. Unos 2 s por respuesta.
+
 ## Configuración
 
 | Variable | Para qué | Por defecto |
 |---|---|---|
 | `ASSISTANT` | Asistente activo (carpeta en `chatbot/assistants/`) | `hsjd` |
-| `LLM_PROVIDER` | `ollama` (local) u `openai` (cualquier API compatible: OpenRouter, Groq, LM Studio, un proxy propio…) | `ollama` |
-| `LLM_MODEL` | Modelo a usar | `llama3.2` con Ollama; obligatorio con `openai` |
+| `LLM_PROVIDER` | `ollama` (local), `openai` (API compatible con OpenAI: OpenRouter, Groq, LM Studio…) o `anthropic` (API compatible con Anthropic Messages, incluido un proxy local que agrupa proveedores) | `ollama` |
+| `LLM_MODEL` | Modelo a usar | `llama3.2` con Ollama; obligatorio con `openai` y `anthropic` |
 | `OLLAMA_BASE_URL` | Servidor de Ollama (puede ser otra máquina con GPU) | `http://localhost:11434` |
-| `LLM_BASE_URL` | URL base de la API compatible con OpenAI, p. ej. `http://localhost:8082/v1` | — |
+| `LLM_BASE_URL` | URL base de la API: con `openai` incluye `/v1` (p. ej. `https://api.groq.com/openai/v1`); con `anthropic`, sin `/v1` (p. ej. `http://localhost:8082`) | — |
 | `LLM_API_KEY` | Clave de esa API, si la pide | — |
 | `EMBEDDING_MODEL` | Modelo de embeddings (si lo cambiás, volvé a indexar) | `paraphrase-multilingual-mpnet-base-v2` |
 | `RAG_TOP_K` | Entradas que recibe el LLM como contexto | `3` |
@@ -87,8 +89,8 @@ ASSISTANT=nexview ../venv/bin/python manage.py indexar_faq
 
 # con Ollama local
 ASSISTANT=nexview ../venv/bin/python manage.py runserver
-# o con una API compatible con OpenAI
-ASSISTANT=nexview LLM_PROVIDER=openai LLM_BASE_URL=http://localhost:8082/v1 LLM_MODEL=<modelo> \
+# o con una API remota (ejemplo: proxy local compatible con Anthropic)
+ASSISTANT=nexview LLM_PROVIDER=anthropic LLM_BASE_URL=http://localhost:8082 LLM_MODEL=cerebras/gpt-oss-120b \
   ../venv/bin/python manage.py runserver
 ```
 

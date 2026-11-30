@@ -9,7 +9,7 @@ from django.test import TestCase, SimpleTestCase
 
 from chat import assistant as assistants
 from chat.chroma_query_handler import retrieve_documents
-from chat.llm import LLMError, OpenAICompatibleClient, make_client
+from chat.llm import AnthropicCompatibleClient, LLMError, OpenAICompatibleClient, make_client
 from chat.models import ChatSession, Interaction
 from login.models import CustomUser
 
@@ -103,6 +103,30 @@ class OpenAICompatibleClientTests(SimpleTestCase):
         with mock.patch.dict(os.environ, {'LLM_PROVIDER': 'openai'}, clear=True):
             with self.assertRaisesMessage(LLMError, 'LLM_BASE_URL and LLM_MODEL'):
                 make_client()
+
+    def test_anthropic_client_posts_messages_and_joins_text_blocks(self):
+        sent = {}
+
+        def opener(request, timeout):
+            sent['url'] = request.full_url
+            sent['key'] = request.get_header('X-api-key')
+            sent['version'] = request.get_header('Anthropic-version')
+            sent['body'] = json.loads(request.data)
+            return FakeResponse(json.dumps({'content': [
+                {'type': 'thinking', 'thinking': 'hmm'},
+                {'type': 'text', 'text': 'Abrimos '}, {'type': 'text', 'text': 'a las 8.'}]}).encode())
+
+        client = AnthropicCompatibleClient('http://localhost:8082/', 'groq/openai/gpt-oss-120b', 'k', opener=opener)
+        self.assertEqual(client.complete('prompt'), 'Abrimos a las 8.')
+        self.assertEqual(sent['url'], 'http://localhost:8082/v1/messages')
+        self.assertEqual((sent['key'], sent['version']), ('k', '2023-06-01'))
+        self.assertEqual(sent['body']['messages'], [{'role': 'user', 'content': 'prompt'}])
+        self.assertEqual(sent['body']['model'], 'groq/openai/gpt-oss-120b')
+
+    def test_anthropic_client_without_text_is_an_error(self):
+        opener = lambda r, timeout: FakeResponse(b'{"content": [{"type": "thinking", "thinking": "x"}]}')
+        with self.assertRaisesMessage(LLMError, 'no text'):
+            AnthropicCompatibleClient('http://x', 'm', '', opener=opener).complete('p')
 
     def test_unknown_provider_is_rejected(self):
         with self.assertRaisesMessage(LLMError, "unknown LLM_PROVIDER 'gpt'"):
